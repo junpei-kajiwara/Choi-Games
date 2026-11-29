@@ -29,11 +29,18 @@ public class GamesController {
     mv.setViewName("CarryIt");
     return mv;
   }
-  
+
   @GetMapping("/reversiblePiece")
   public ModelAndView doReversiblePiece() {
     ModelAndView mv = new ModelAndView();
     mv.setViewName("ReversiblePiece");
+    return mv;
+  }
+
+  @GetMapping("/dungeon")
+  public ModelAndView doDungeon() {
+    ModelAndView mv = new ModelAndView();
+    mv.setViewName("Dungeon");
     return mv;
   }
 }
