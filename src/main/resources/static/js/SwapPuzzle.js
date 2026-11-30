@@ -21,6 +21,16 @@ const totalColums = 4;
 const shuffleCounts = 1000;
 
 /**
+ * ゲームを開始した時刻
+ */
+var startTime;
+
+/**
+ * 経過時間計測用タイマー
+ */
+var timer = NaN;
+
+/**
  * ページが読み込まれた際、タイルの表示を行う。
  */
 window.onload = function() {
@@ -59,6 +69,9 @@ window.onload = function() {
       }
     });
   }
+  // カウント開始
+  startTime = new Date();
+  timer = setInterval(tick, 1000);
 }
 
 /**
@@ -115,13 +128,35 @@ function swap(srcTileIndex, destTileIndex) {
  * ゲーム終了の判定処理を行う。
  */
 function doJudge() {
-  var gameOverFlg = true;
+  var gameClearFlg = true;
   for (var i = 0; i < tiles.length; i++) {
     if (tiles[i].index != tiles[i].value) {
-      gameOverFlg = false;
+      gameClearFlg = false;
     }
   }
-  if (gameOverFlg) {
-    document.getElementById("gameOver").textContent = "ゲームクリア！！";
+  if (gameClearFlg) {
+    clearInterval(timer);
+    document.getElementById("gameClear").textContent = "ゲームクリア！！";
   }
+}
+
+/**
+ * 経過時間の計測を行う。
+ * 現在時刻 - カウント開始時刻(ミリ秒)を計算し、
+ * 経過時間を「時:分:秒」の形式で表示する。
+ */
+function tick() {
+  var now = new Date();
+  var elapsed = Math.floor(
+    (now.getTime() - startTime.getTime()) / 1000
+  );
+
+  var hours = Math.floor(elapsed / 3600);
+  var minutes = Math.floor((elapsed % 3600) / 60);
+  var seconds = elapsed % 60;
+
+  document.getElementById("time").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
 }
