@@ -8,7 +8,27 @@
   </head>
   <body>
     <table id="table"></table>
-    <h2 id="gameOver"></h2>
+    <h2 id="gameClear"></h2>
+
+    <!-- ユーティルエリア -->
+    <div id="util-area">
+
+      <!-- タイマー -->
+      <div id="timer-area">
+        <div class="timer-title">GAME TIMER</div>
+        <div id="time">00:00:00</div>
+        <div class="timer-subtitle">経過時間</div>
+      </div>
+  
+      <!-- ホームボタン -->
+      <div id="home-area">
+        <form th:action="@{/home/init}" method="get">
+          <button id="home-button" type="submit">
+            <span>⌂</span>ホームへ戻る
+          </button>
+        </form>
+      </div>
+    </div>
     <script th:src="@{/js/SwapPuzzle.js}"></script>
   </body>
 </html>

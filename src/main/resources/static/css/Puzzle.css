@@ -8,3 +8,66 @@
   background-color: white;
   box-shadow: rgb(128, 128, 128) 5px 5px;
 }
+
+/* ユーティルエリア */
+#util-area {
+  position: absolute;
+  top: 15px;
+  left: 650px;
+}
+
+/* タイマー */
+#timer-area {
+  width: 350px;
+  padding: 30px 20px;
+  text-align: center;
+  background-color: #f8f9fc;
+  border: 2px solid #1c2855;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.timer-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1c2855;
+  letter-spacing: 3px;
+}
+
+#time {
+  margin: 20px 0;
+  font-size: 52px;
+  font-weight: bold;
+  font-family: monospace;
+  color: #1c2855;
+}
+
+.timer-subtitle {
+  font-size: 16px;
+  color: #666;
+}
+
+/* ホームボタン */
+#home-area {
+  margin-top: 20px;
+  text-align: center;
+  background-color: #f8f9fc;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+#home-button {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #1c2855;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  color: #17264F;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#home-button:hover {
+  background-color: #DCE4F5;
+}

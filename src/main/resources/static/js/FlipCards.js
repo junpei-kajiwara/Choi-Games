@@ -93,12 +93,22 @@ window.onload = function() {
 /**
  * 経過時間の計測を行う。
  * 現在時刻 - カウント開始時刻(ミリ秒)を計算し、
- * 秒単位に変換後、画面に表示する。
+ * 経過時間を「時:分:秒」の形式で表示する。
  */
 function tick() {
   var now = new Date();
-  var elapsed = Math.floor((now.getTime() - startTime.getTime()) / 1000);
-  document.getElementById("time").textContent = elapsed;
+  var elapsed = Math.floor(
+    (now.getTime() - startTime.getTime()) / 1000
+  );
+
+  var hours = Math.floor(elapsed / 3600);
+  var minutes = Math.floor((elapsed % 3600) / 60);
+  var seconds = elapsed % 60;
+
+  document.getElementById("time").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
 }
 
 /**
