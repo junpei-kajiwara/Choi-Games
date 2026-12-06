@@ -5,14 +5,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
-import jakarta.servlet.http.HttpSession;
-
 @Controller
 @RequestMapping("/games")
 public class GamesController {
 
   @GetMapping("/flipCards")
-  public ModelAndView doflipCards(HttpSession session) {
+  public ModelAndView doflipCards() {
     ModelAndView mv = new ModelAndView();
     mv.setViewName("FlipCards");
     return mv;
@@ -29,6 +27,20 @@ public class GamesController {
   public ModelAndView doCarryIt() {
     ModelAndView mv = new ModelAndView();
     mv.setViewName("CarryIt");
+    return mv;
+  }
+
+  @GetMapping("/reversiblePiece")
+  public ModelAndView doReversiblePiece() {
+    ModelAndView mv = new ModelAndView();
+    mv.setViewName("ReversiblePiece");
+    return mv;
+  }
+
+  @GetMapping("/dungeon")
+  public ModelAndView doDungeon() {
+    ModelAndView mv = new ModelAndView();
+    mv.setViewName("Dungeon");
     return mv;
   }
 }

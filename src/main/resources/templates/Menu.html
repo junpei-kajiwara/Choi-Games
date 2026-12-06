@@ -17,13 +17,15 @@
       <div class="welcome-message">
         <p>ようこそ、<span th:text="${playerName}">ユーザー</span>さん！</p>
       </div>
-      
+
       <!-- ゲーム一覧 -->
 
       <!-- フォーム -->
-      <form th:action="@{/games/flipCards}" method="get" id="flipCardsForm" th:object="${userForm}"></form>
-      <form th:action="@{/games/swapPuzzle}" method="get" id="swapPuzzleForm" th:object="${userForm}"></form>
-      <form th:action="@{/games/carryIt}" method="get" id="carryItForm" th:object="${userForm}"></form>
+      <form th:action="@{/games/flipCards}" method="get" id="flipCardsForm"></form>
+      <form th:action="@{/games/swapPuzzle}" method="get" id="swapPuzzleForm"></form>
+      <form th:action="@{/games/carryIt}" method="get" id="carryItForm"></form>
+      <form th:action="@{/games/reversiblePiece}" method="get" id="reversiblePieceForm"></form>
+      <form th:action="@{/games/dungeon}" method="get" id="dungeonForm"></form>
 
       <!-- アイコン -->
       <section class="gallery" id="gallery">
@@ -40,11 +42,11 @@
         </div>
 
         <div class="gallery-item">
-          <img th:src="@{/img/TBD.jpg}" alt="coming soon" onclick="document.getElementById('TBDForm').submit()">
+          <img th:src="@{/img/ReversiblePiece.jpg}" alt="reversiblePiece" onclick="document.getElementById('reversiblePieceForm').submit()">
         </div>
 
         <div class="gallery-item">
-          <img th:src="@{/img/TBD.jpg}" alt="coming soon" onclick="document.getElementById('TBDForm').submit()">
+          <img th:src="@{/img/dungeon.jpg}" alt="dungeon" onclick="document.getElementById('dungeonForm').submit()">
         </div>
 
         <div class="gallery-item">
